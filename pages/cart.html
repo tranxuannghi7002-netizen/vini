@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | VANILLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Italiana&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/scroll-reveal.css">
+    <link rel="stylesheet" href="../CSS/music-player.css">
+    <script src="../js/cart.js" defer></script>
+
+    <style>
+        :root {
+            --cream: #F6F1E7;
+            --cream-2: #EFE7DA;
+            --paper: #FCF9F4;
+            --ink: #1B1512;
+            --ink-2: #2A211B;
+            --muted: #7A6B5D;
+            --gold: #C9A05C;
+            --gold-soft: #E3C995;
+            --berry: #A64335;
+            --line: rgba(27, 21, 18, 0.12);
+            --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
+            --font-serif: "Cormorant Garamond", Georgia, serif;
+            --font-body: "Be Vietnam Pro", "Segoe UI", sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: var(--font-body);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; }
+
+        .ticker-bar {
+            background: var(--ink);
+            color: var(--gold-soft);
+            overflow: hidden;
+            padding: 9px 0;
+            font-size: 10px;
+            letter-spacing: 2.4px;
+            font-weight: 500;
+        }
+        .ticker-track {
+            display: flex;
+            gap: 40px;
+            width: max-content;
+            animation: tickerMove 28s linear infinite;
+            white-space: nowrap;
+        }
+        @keyframes tickerMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .cart-header {
+            position: sticky;
+            top: 14px;
+            z-index: 9000;
+            width: min(1280px, 92%);
+            margin: -4px auto 20px;
+            min-height: 88px;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(252, 249, 244, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 999px;
+            box-shadow: 0 8px 30px rgba(27, 21, 18, 0.05);
+        }
+        .cart-logo {
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: 6px;
+            line-height: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-logo span {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 7.5px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2.5px;
+            margin-top: 5px;
+        }
+        .cart-header nav { display: flex; gap: 28px; }
+        .cart-header nav a {
+            color: var(--ink-2);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 0;
+            transition: color .25s;
+        }
+        .cart-header nav a:hover { color: var(--gold); }
+
+        .cart-header-actions { display: flex; align-items: center; gap: 14px; }
+        .lang-pill {
+            display: flex;
+            background: rgba(27, 21, 18, 0.05);
+            border-radius: 99px;
+            padding: 3px;
+        }
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 6px 10px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 600;
+            transition: .25s;
+        }
+        .lang-btn.active {
+            background: var(--ink);
+            color: var(--gold-soft);
+        }
+        .continue-top {
+            padding: 9px 16px;
+            border-radius: 99px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            font-size: 11.5px;
+            font-weight: 600;
+            transition: .3s;
+        }
+        .continue-top:hover {
+            border-color: var(--gold);
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        .cart-main {
+            width: min(1180px, 92%);
+            margin: 0 auto 80px;
+        }
+        .cart-heading {
+            text-align: center;
+            padding: 62px 10px 36px;
+        }
+        .cart-subtitle {
+            color: var(--gold);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+        }
+        .cart-heading h1 {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: clamp(38px, 5vw, 60px);
+            letter-spacing: 6px;
+            color: var(--ink);
+            margin: 0 0 14px;
+            line-height: 1.05;
+        }
+        .cart-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .cart-section {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            padding: 28px 30px 32px;
+            box-shadow: 0 16px 44px rgba(27, 21, 18, 0.05);
+        }
+        .cart-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+        .cart-title h2 {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .cart-title a {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .cart-table-header {
+            display: grid;
+            grid-template-columns: minmax(0, 2.4fr) 1fr 1.2fr 1fr 40px;
+            gap: 12px;
+            padding: 16px 0 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line);
+        }
+        .cart-table-header span:nth-child(2),
+        .cart-table-header span:nth-child(3),
+        .cart-table-header span:nth-child(4) {
+            text-align: center;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: minmax(0, 2.4fr) 1fr 1.2fr 1fr 40px;
+            gap: 12px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .cart-item:last-child { border-bottom: none; }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+        .cart-product img {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: var(--cream-2);
+        }
+        .cart-product h3 {
+            margin: 0 0 3px;
+            font-family: var(--font-serif);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .cart-product small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .cart-price {
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-2);
+        }
+        .cart-quantity { display: flex; justify-content: center; }
+        .quantity-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px;
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            background: #fff;
+        }
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--ink);
+            font-size: 15px;
+        }
+        .quantity-control button:hover {
+            background: var(--ink);
+            color: var(--gold-soft);
+        }
+        .quantity-control span {
+            min-width: 26px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .cart-line-total {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 19px;
+            font-weight: 700;
+            color: #8a6427;
+        }
+        .remove-item {
+            justify-self: end;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--muted);
+            font-size: 17px;
+        }
+        .remove-item:hover {
+            background: var(--berry);
+            border-color: var(--berry);
+            color: #fff;
+        }
+
+        #empty-cart {
+            text-align: center;
+            padding: 64px 20px 54px;
+        }
+        .empty-icon {
+            font-size: 44px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        #empty-cart h3 {
+            margin: 0 0 8px;
+            font-family: var(--font-serif);
+            font-size: 26px;
+            color: var(--ink);
+        }
+        #empty-cart p {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 13.5px;
+        }
+        .shop-button {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 99px;
+            background: var(--ink);
+            color: var(--gold-soft);
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+        }
+
+        .cart-summary {
+            margin-top: 22px;
+            padding: 24px;
+            border-radius: 22px;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            max-width: 430px;
+            margin-left: auto;
+        }
+        .summary-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .summary-label strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+        .shipping-note { font-size: 11.5px; font-style: italic; }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .summary-total strong {
+            font-family: var(--font-serif);
+            font-size: 27px;
+            color: var(--berry);
+        }
+        .cart-note {
+            margin: 12px 0 16px;
+            font-size: 10.5px;
+            color: var(--muted);
+        }
+        .checkout-button {
+            width: 100%;
+            padding: 16px 22px;
+            border: none;
+            border-radius: 99px;
+            background: var(--ink);
+            color: var(--gold-soft);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+        .checkout-button:hover {
+            background: var(--berry);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .cart-footer {
+            background: #120E0C;
+            color: #BFB1A2;
+            padding: 65px 5% 32px;
+        }
+        .cart-footer-grid {
+            max-width: 1180px;
+            margin: 0 auto 45px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+            gap: 34px;
+        }
+        .footer-brand h2 {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 400;
+            letter-spacing: 8px;
+            color: var(--gold-soft);
+            margin: 0;
+            line-height: 1;
+        }
+        .footer-sub {
+            font-size: 8.5px;
+            letter-spacing: 2.6px;
+            color: var(--gold);
+            margin: 8px 0 14px;
+        }
+        .footer-slogan {
+            display: block;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 16px;
+            color: #B8AA9C;
+        }
+        .footer-column h3 {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--gold-soft);
+            margin: 0 0 16px;
+        }
+        .footer-column a,
+        .footer-column p {
+            display: block;
+            font-size: 12.5px;
+            color: #BFB1A2;
+            margin: 0 0 9px;
+            transition: color .25s;
+        }
+        .footer-column a:hover { color: var(--gold-soft); }
+
+        .footer-bottom {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            text-align: center;
+            font-size: 11px;
+            color: #8C7E70;
+        }
+
+        @media (max-width: 900px) {
+            .cart-header { flex-wrap: wrap; justify-content: center; }
+            .cart-header nav { order: 3; width: 100%; justify-content: center; }
+            .cart-footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 720px) {
+            .cart-table-header { display: none; }
+            .cart-item { grid-template-columns: 1fr auto; }
+            .cart-summary { max-width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .cart-footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link rel="stylesheet" href="../CSS/footer.css">
+    <script src="../js/scroll-reveal.js" defer></script>
+    <script src="../js/music-player.js" defer></script>
+    <script src="../js/footer.js" defer></script>
+</head>
+
+<body>
+
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span>✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span>✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span>✦ NƯỚNG MỚI MỖI SÁNG</span>
+            <span>✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+            <span>✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span>✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span>✦ NƯỚNG MỚI MỖI SÁNG</span>
+            <span>✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+        </div>
+    </div>
+
+    <header class="cart-header">
+        <a href="../index.html" class="cart-logo">
+            VANILLE
+            <span>PARIS • SÀI GÒN</span>
+        </a>
+
+        <nav>
+            <a href="../index.html" data-i18n="home">Trang chủ</a>
+            <a href="products.html" data-i18n="products">Sản phẩm</a>
+            <a href="../index.html#signatures" data-i18n="noelNav">Noel 2026</a>
+            <a href="../index.html#story" data-i18n="about">Giới thiệu</a>
+            <a href="store.html" data-i18n="storeInfo">Thông tin cửa hàng</a>
+            <a href="Lienhe.html" data-i18n="contact">Liên hệ</a>
+        </nav>
+
+        <div class="cart-header-actions">
+            <div class="lang-pill">
+                <button class="lang-btn active" data-lang="vi" type="button">VI</button>
+                <button class="lang-btn" data-lang="en" type="button">EN</button>
+            </div>
+
+            <a href="products.html" class="continue-top" data-i18n="continue">
+                Tiếp tục mua hàng
+            </a>
+        </div>
+    </header>
+
+    <main class="cart-main">
+        <div class="cart-heading">
+            <p class="cart-subtitle" data-i18n="subtitle">VANILLE — FRENCH PÂTISSERIE</p>
+            <h1 data-i18n="heading">SHOPPING CART</h1>
+            <p class="cart-description" data-i18n="description">Những điều ngọt ngào bạn đã chọn.</p>
+        </div>
+
+        <section class="cart-section">
+            <div class="cart-title">
+                <h2 data-i18n="yourCart">Giỏ hàng của bạn</h2>
+                <a href="products.html" data-i18n="continueShopping">← Tiếp tục mua sắm</a>
+            </div>
+
+            <div class="cart-table-header">
+                <span data-i18n="product">Sản phẩm</span>
+                <span data-i18n="price">Đơn giá</span>
+                <span data-i18n="quantity">Số lượng</span>
+                <span data-i18n="subtotal">Thành tiền</span>
+                <span></span>
+            </div>
+
+            <div id="cart-items"></div>
+
+            <div id="empty-cart" hidden>
+                <div class="empty-icon">♡</div>
+                <h3 data-i18n="emptyTitle">Giỏ hàng đang trống</h3>
+                <p data-i18n="emptyDescription">Hãy chọn cho mình những chiếc bánh thật ngọt ngào nhé!</p>
+                <a href="products.html" class="shop-button" data-i18n="discover">KHÁM PHÁ SẢN PHẨM</a>
+            </div>
+
+            <div class="cart-summary" id="cart-summary">
+                <div class="summary-label">
+                    <span data-i18n="temporaryTotal">Tạm tính</span>
+                    <strong id="subtotal">0đ</strong>
+                </div>
+                <div class="summary-label">
+                    <span data-i18n="shipping">Phí vận chuyển</span>
+                    <span class="shipping-note" data-i18n="shippingNote">Được xác nhận khi đặt hàng</span>
+                </div>
+                <div class="summary-total">
+                    <span data-i18n="grandTotal">TỔNG CỘNG</span>
+                    <strong id="total-price">0đ</strong>
+                </div>
+                <p class="cart-note" data-i18n="priceNote">* Giá sản phẩm được tính bằng Việt Nam Đồng (VND).</p>
+                <button id="checkout-btn" class="checkout-button" type="button" data-i18n="checkout">
+                    TIẾN HÀNH ĐẶT HÀNG →
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="cart-footer vanille-footer">
+        <div class="vanille-footer-grid">
+            <section class="vanille-footer-contact">
+                <h2>VANILLE</h2>
+                <p class="vanille-footer-sub" data-footer-key="brandLine">PARIS • SÀI GÒN</p>
+                <h3 data-footer-key="contactHeading">Thông tin liên hệ</h3>
+                <p><strong data-footer-key="addressLabel">Địa chỉ</strong><br>
+                    <span data-footer-key="addressValue">123 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+                </p>
+                <a href="tel:0937361092" data-footer-key="phoneYen">Ngọc Yến: 0937 361 092</a>
+                <a href="tel:0365899814" data-footer-key="phoneNghi">Xuân Nghi: 0365 899 814</a>
+            </section>
+            <nav class="vanille-footer-links" aria-label="Thông tin website">
+                <h3 data-footer-key="linksHeading">Thông tin</h3>
+                <a href="../index.html" data-footer-key="home">Trang chủ</a>
+                <a href="products.html" data-footer-key="products">Sản phẩm</a>
+                <a href="store.html" data-footer-key="store">Thông tin cửa hàng</a>
+                <a href="Lienhe.html" data-footer-key="contact">Liên hệ</a>
+            </nav>
+            <section class="vanille-footer-note">
+                <h3 data-footer-key="noteHeading">Thông tin website</h3>
+                <p data-footer-key="referenceNote">Website tham khảo Friendshipcakes, không phải website chính thức của VANILLE.</p>
+                <img class="vanille-footer-mascot" src="../images/footer-cat-mascot.png" alt="Mèo cổ vũ VANILLE">
+                <p class="vanille-footer-caption" data-footer-key="mascotCaption">Cảm ơn bạn đã ghé thăm!</p>
+            </section>
+        </div>
+        <div class="vanille-footer-bottom">
+            <p data-footer-key="copyright">© 2026 Trần Thị Ngọc Yến &amp; Trần Xuân Nghi</p>
+            <p data-footer-key="disclaimer">Website chỉ mang tính tham khảo, không nhằm mục đích kinh doanh hay thu lợi nhuận. Nội dung và hình ảnh chỉ mang tính minh họa.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

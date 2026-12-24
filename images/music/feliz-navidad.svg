@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#a93648"/>
+      <stop offset="1" stop-color="#e59a68"/>
+    </linearGradient>
+    <linearGradient id="star" x2="0" y2="1">
+      <stop stop-color="#fff2b9"/>
+      <stop offset="1" stop-color="#e2b453"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#bg)"/>
+  <circle cx="240" cy="200" r="155" fill="#ffe4ae" opacity=".12"/>
+  <path d="m240 78 28 74 77-18-50 60 58 51-79-5-34 74-24-77-79 9 57-54-47-62 76 22z" fill="url(#star)" stroke="#fff1bc" stroke-width="4"/>
+  <circle cx="240" cy="207" r="28" fill="#b54447" opacity=".8"/>
+  <g fill="#3d7552">
+    <ellipse cx="104" cy="244" rx="22" ry="64" transform="rotate(-39 104 244)"/>
+    <ellipse cx="376" cy="244" rx="22" ry="64" transform="rotate(39 376 244)"/>
+    <ellipse cx="137" cy="294" rx="18" ry="56" transform="rotate(-67 137 294)"/>
+    <ellipse cx="343" cy="294" rx="18" ry="56" transform="rotate(67 343 294)"/>
+  </g>
+  <g fill="#fff0bf">
+    <circle cx="80" cy="99" r="4"/><circle cx="395" cy="113" r="4"/>
+    <circle cx="95" cy="344" r="3"/><circle cx="386" cy="352" r="3"/>
+  </g>
+  <text x="240" y="382" text-anchor="middle" fill="#fff6e2" font-family="Georgia,serif" font-size="17" letter-spacing="5">WARM WISHES • FELIZ NAVIDAD</text>
+  <text x="240" y="418" text-anchor="middle" fill="#fff6e2" font-family="Georgia,serif" font-size="34">Feliz Navidad</text>
+</svg>

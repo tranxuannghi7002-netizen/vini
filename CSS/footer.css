@@ -1,0 +1,95 @@
+.vanille-footer {
+    padding: 48px 5% 22px;
+    background: #120e0c;
+    color: #d8cabb;
+    text-align: left;
+}
+
+.vanille-footer-grid {
+    max-width: 1220px;
+    margin: 0 auto 34px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.8fr 1.1fr;
+    gap: 48px;
+}
+
+.vanille-footer h2 {
+    margin: 0;
+    color: #f2d89e;
+    font-family: var(--font-display, "Italiana", Georgia, serif);
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 7px;
+    line-height: 1;
+}
+
+.vanille-footer h3 {
+    margin: 0 0 16px;
+    color: #d8cabb;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.vanille-footer-sub {
+    margin: 8px 0 24px;
+    color: #d7c58e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vanille-footer p,
+.vanille-footer a {
+    color: #bfb1a2;
+    font-size: 12.5px;
+    line-height: 1.8;
+}
+
+.vanille-footer p { margin: 0 0 9px; }
+.vanille-footer a { display: block; text-decoration: none; }
+.vanille-footer a:hover { color: #f2d89e; }
+
+.vanille-footer-links a { margin-bottom: 8px; }
+.vanille-footer-note { max-width: 390px; }
+
+.vanille-footer-mascot {
+    width: 92px;
+    height: 92px;
+    margin-top: 12px;
+    border: 2px solid rgba(242, 216, 158, 0.75);
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.vanille-footer-caption {
+    margin-top: 8px !important;
+    color: #f2d89e !important;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 14px !important;
+    font-style: italic;
+}
+
+.vanille-footer-bottom {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    text-align: center;
+}
+
+.vanille-footer-bottom p { margin: 0 0 5px; }
+.vanille-footer-bottom p:first-child { color: #f2d89e; }
+.vanille-footer-bottom p:last-child { font-size: 11px; }
+
+@media (max-width: 900px) {
+    .vanille-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .vanille-footer-note { max-width: none; }
+}
+
+@media (max-width: 560px) {
+    .vanille-footer { padding: 38px 22px 18px; }
+    .vanille-footer-grid { grid-template-columns: 1fr; gap: 26px; }
+    .vanille-footer h2 { font-size: 32px; }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#f8eee0"/>
+      <stop offset="1" stop-color="#d8e6e3"/>
+    </linearGradient>
+    <linearGradient id="coat" x2="0" y2="1">
+      <stop stop-color="#df3547"/>
+      <stop offset="1" stop-color="#9e2335"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#sky)"/>
+  <circle cx="87" cy="104" r="52" fill="#fffdf7" opacity=".8"/>
+  <path d="M0 315q88-60 168-11t155-8q76-52 157-1v185H0z" fill="#fffdf8"/>
+  <g fill="#fff" opacity=".8">
+    <circle cx="78" cy="58" r="4"/><circle cx="365" cy="82" r="4"/>
+    <circle cx="403" cy="191" r="3"/><circle cx="105" cy="220" r="3"/>
+    <circle cx="315" cy="55" r="3"/><circle cx="58" cy="267" r="4"/>
+  </g>
+  <path d="M195 154q-27 21-38 58l-24 91 33 12 33-72 4 95h112l4-95 34 72 32-12-24-91q-11-37-38-58l-28-16h-71z" fill="url(#coat)"/>
+  <path d="M191 151q48 31 98 0l21 24q-25 31-70 31t-70-31z" fill="#fff8ee"/>
+  <path d="M194 263h119v17H194z" fill="#25252a"/>
+  <path d="M235 196h38v82h-38z" fill="#b82b3e"/>
+  <path d="M202 116q2-52 39-66 37 10 39 66l-12 25q-23 15-54 0z" fill="#684633"/>
+  <path d="M202 118q39 21 78 0v15q-39 25-78 0z" fill="#4a332a"/>
+  <path d="m240 55 10 18h-20z" fill="#f3cf86"/>
+  <text x="240" y="376" text-anchor="middle" fill="#8f3340" font-family="Georgia,serif" font-size="16" letter-spacing="4">A WINTER WISH</text>
+  <text x="240" y="410" text-anchor="middle" fill="#8f3340" font-family="Georgia,serif" font-size="20">All I Want for Christmas Is You</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="room" x2="0" y2="1">
+      <stop stop-color="#193841"/>
+      <stop offset="1" stop-color="#97614e"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#ffd893" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd893" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#room)"/>
+  <circle cx="242" cy="194" r="194" fill="url(#lamp)"/>
+  <g fill="#f8d895">
+    <circle cx="59" cy="83" r="4"/><circle cx="95" cy="111" r="3"/>
+    <circle cx="403" cy="76" r="4"/><circle cx="370" cy="122" r="3"/>
+    <circle cx="73" cy="186" r="3"/><circle cx="422" cy="200" r="3"/>
+  </g>
+  <path d="M0 301q120-40 240 0t240 0v179H0z" fill="#29343a" opacity=".7"/>
+  <g>
+    <path d="M113 303q-25-65 3-112 17-28 45-18 25 10 26 39l-7 32q26 16 32 59z" fill="#b64d43"/>
+    <circle cx="153" cy="157" r="34" fill="#d9a887"/>
+    <path d="M118 160q-4-48 38-52 38 7 42 46-39-21-80 6z" fill="#392f2c"/>
+    <path d="M263 303q-20-62 7-111 16-28 45-18 25 10 26 39l-7 32q26 16 33 58z" fill="#315a59"/>
+    <circle cx="303" cy="158" r="34" fill="#c99072"/>
+    <path d="M268 160q1-46 39-52 39 7 42 47-37-19-81 5z" fill="#4a3a31"/>
+  </g>
+  <path d="M213 237q27-18 50 0l-4 12q-23-8-43 0z" fill="#e9c06e"/>
+  <text x="240" y="374" text-anchor="middle" fill="#fff1d5" font-family="Georgia,serif" font-size="16" letter-spacing="4">A MEMORY IN THE SNOW</text>
+  <text x="240" y="411" text-anchor="middle" fill="#fff1d5" font-family="Georgia,serif" font-size="28">Last Christmas</text>
+</svg>

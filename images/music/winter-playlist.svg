@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#4f89b7"/>
+      <stop offset="1" stop-color="#d5e8e8"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5c9" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff5c9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="480" fill="url(#sky)"/>
+  <circle cx="250" cy="205" r="160" fill="url(#glow)"/>
+  <path d="M0 350 95 284l72 52 89-92 82 92 62-44 80 66v122H0z" fill="#eff7f1"/>
+  <path d="M0 394q116-72 242-12t238-8v106H0z" fill="#fffdf3"/>
+  <g fill="#fff" opacity=".8">
+    <circle cx="69" cy="78" r="4"/><circle cx="138" cy="128" r="3"/>
+    <circle cx="337" cy="76" r="4"/><circle cx="405" cy="166" r="3"/>
+    <circle cx="92" cy="224" r="3"/><circle cx="377" cy="263" r="4"/>
+    <circle cx="177" cy="55" r="2"/><circle cx="286" cy="119" r="2"/>
+  </g>
+  <g stroke="#fff9e8" stroke-width="3" stroke-linecap="round" opacity=".8">
+    <path d="M340 184v26m-13-13h26m-22-9 18 18m0-18-18 18"/>
+    <path d="M112 173v20m-10-10h20m-17-7 14 14m0-14-14 14"/>
+  </g>
+  <text x="240" y="426" text-anchor="middle" fill="#355c78" font-family="Georgia,serif" font-size="18" letter-spacing="5">VANILLE • WINTER EDITION</text>
+</svg>

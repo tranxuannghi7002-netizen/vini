@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANILLE — L'Art de la Douceur | French Pâtisserie</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Italiana&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/scroll-reveal.css">
+    <style>
+  
+        .store-info-bar {
+            background: #faf6f0;
+            border-top: 1px solid rgba(44, 30, 24, 0.1);
+            border-bottom: 1px solid rgba(44, 30, 24, 0.1);
+            padding: 28px 6%;
+        }
+
+        .store-info-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .store-info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #ffffff;
+            border: 1px solid rgba(44, 30, 24, 0.08);
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .store-info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(44, 30, 24, 0.07);
+        }
+
+        .store-info-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #2c1e18;
+            color: #e6c79c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .store-info-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .store-info-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #8c6d53;
+            font-weight: 600;
+        }
+
+        .store-info-text strong {
+            font-size: 0.92rem;
+            color: #2c1e18;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        @media (max-width: 1024px) {
+            .store-info-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .store-info-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="CSS/footer.css">
+    <link rel="stylesheet" href="CSS/music-player.css">
+    <script src="js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/review-config.js" defer></script>
+    <script src="js/reviews.js" defer></script>
+    <script src="js/scroll-reveal.js" defer></script>
+    <script src="js/music-player.js" defer></script>
+    <script src="js/footer.js" defer></script>
+</head>
+
+<body>
+
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span data-i18n="tickerArtisan">✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span data-i18n="tickerIngredients">✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span data-i18n="tickerFresh">✦ NƯỚNG MỚI MỖI SÁNG</span>
+            <span data-i18n="tickerDelivery">✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+            <span data-i18n="tickerArtisan">✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span data-i18n="tickerIngredients">✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span data-i18n="tickerFresh">✦ NƯỚNG MỚI MỖI SÁNG</span>
+            <span data-i18n="tickerDelivery">✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+        </div>
+    </div>
+
+    <header class="floating-header" id="header">
+        <a href="#home" class="brand">
+            <span class="brand-name">VANILLE</span>
+            <span class="brand-sub" data-i18n="brandLocation">PARIS • SÀI GÒN</span>
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="#home" data-i18n="home">Trang chủ</a>
+            <a href="#collection" data-i18n="products">Bộ sưu tập</a>
+            <a href="#signatures" data-i18n="noelNav">Noel 2026</a>
+            <a href="#story" data-i18n="about">Câu chuyện</a>
+            <a href="pages/store.html" data-i18n="storeInfo">Thông tin cửa hàng</a>
+            <a href="pages/Lienhe.html" data-i18n="contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-controls">
+            <div class="lang-pill">
+                <button class="lang-btn active" data-lang="vi" type="button">VI</button>
+                <button class="lang-btn" data-lang="en" type="button">EN</button>
+            </div>
+
+            <a href="pages/cart.html" class="cart-pill" aria-label="Giỏ hàng">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M6 7h12l-1.2 12.5a1 1 0 0 1-1 .9H8.2a1 1 0 0 1-1-.9L6 7z"/>
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                </svg>
+                <span class="cart-label" data-i18n="cart">Giỏ hàng</span>
+                <strong id="cart-count">0</strong>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Mở menu" type="button">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="mobile-close" id="mobile-close" aria-label="Đóng" type="button">&times;</button>
+        <nav>
+            <a href="#home" data-i18n="home">Trang chủ</a>
+            <a href="#collection" data-i18n="products">Bộ sưu tập</a>
+            <a href="#signatures" data-i18n="noelNav">Noel 2026</a>
+            <a href="#story" data-i18n="about">Câu chuyện</a>
+            <a href="pages/store.html" data-i18n="storeInfo">Thông tin cửa hàng</a>
+            <a href="pages/products.html" data-i18n="allProducts">Tất cả sản phẩm</a>
+            <a href="pages/Lienhe.html" data-i18n="contact">Liên hệ</a>
+        </nav>
+        <p class="mobile-menu-footer" data-i18n="mobileFooter">MỘT CHÚT NGỌT NGÀO TRONG TỪNG KHOẢNH KHẮC ✦</p>
+    </div>
+
+
+
+    <section class="hero" id="home">
+        <div class="hero-watermark" aria-hidden="true">VANILLE</div>
+
+        <div class="hero-grid">
+
+            <div class="hero-copy">
+                <div class="hero-kicker">
+                    <span class="dot"></span>
+                    <span data-i18n="heroKicker">MAISON DE PÂTISSERIE — DEPUIS 2026</span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span data-i18n="heroLine1">L'art de la</span>
+                    <em data-i18n="heroLine2">douceur</em>
+                    <span data-i18n="heroLine3">kiểu Pháp.</span>
+                </h1>
+
+                <p class="hero-lead" data-i18n="heroDesc">
+                    Không chỉ là bánh ngọt — VANILLE là trải nghiệm thị giác và vị giác được chăm chút tỉ mỉ, lấy cảm hứng từ những tiệm pâtisserie cổ điển Paris.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#collection" class="btn-primary" data-i18n="exploreMenu">
+                        Khám phá bộ sưu tập
+                    </a>
+                    <a href="pages/products.html" class="btn-ghost" data-i18n="orderNow">
+                        Đặt bánh ngay →
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>18+</strong>
+                        <span data-i18n="stat1">Công thức thủ công</span>
+                    </div>
+                    <div class="stat">
+                        <strong>100%</strong>
+                        <span data-i18n="stat2">Bơ Pháp AOP</span>
+                    </div>
+                    <div class="stat">
+                        <strong>4.9★</strong>
+                        <span data-i18n="stat3">Đánh giá khách hàng</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="bento-main">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000&auto=format&fit=crop" alt="Signature French Cake">
+                    <div class="bento-caption">
+                        <span>01 / SIGNATURE</span>
+                        <strong>Fraisier Royale</strong>
+                    </div>
+                </div>
+
+                <div class="bento-sub">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&auto=format&fit=crop" alt="Croissant">
+                    <span class="mini-tag">CROISSANT PUR BEURRE</span>
+                </div>
+
+                <div class="bento-float-card">
+                    <div class="float-stars">★★★★★</div>
+                    <p>“Vị bánh chuẩn Paris ngay giữa lòng thành phố.”</p>
+                    <span>— Minh Anh, Khách hàng thân thiết</span>
+                </div>
+
+                <div class="rotating-stamp" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <defs>
+                            <path id="circlePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+                        </defs>
+                        <text>
+                            <textPath href="#circlePath" data-i18n="circleText">
+                                BÁNH PHÁP THỦ CÔNG • TƯƠI MỖI NGÀY • VANILLE •
+                            </textPath>
+                        </text>
+                    </svg>
+                    <span class="stamp-center">✦</span>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="collection-section" id="collection">
+        <div class="section-top">
+            <div>
+                <p class="eyebrow" data-i18n="colEyebrow">NOTRE COLLECTION</p>
+                <h2 class="section-title" data-i18n="colTitle">Chọn hương vị của bạn</h2>
+            </div>
+            <p class="section-note" data-i18n="colNote">
+                Nhấn vào từng danh mục để xem gợi ý từ bếp trưởng VANILLE.
+            </p>
+        </div>
+
+        <div class="showcase-box">
+
+            <div class="category-tabs" id="category-tabs">
+                <button class="cat-tab active" data-cat="cake" type="button">
+                    <span class="tab-num">01</span>
+                    <span class="tab-name" data-i18n="cat1">Bánh kem</span>
+                    <span class="tab-arrow">↗</span>
+                </button>
+                <button class="cat-tab" data-cat="croissant" type="button">
+                    <span class="tab-num">02</span>
+                    <span class="tab-name" data-i18n="cat2">Bánh sừng bò</span>
+                    <span class="tab-arrow">↗</span>
+                </button>
+                <button class="cat-tab" data-cat="cookie" type="button">
+                    <span class="tab-num">03</span>
+                    <span class="tab-name" data-i18n="cat3">Bánh quy</span>
+                    <span class="tab-arrow">↗</span>
+                </button>
+                <button class="cat-tab" data-cat="macaron" type="button">
+                    <span class="tab-num">04</span>
+                    <span class="tab-name" data-i18n="cat4">Macaron</span>
+                    <span class="tab-arrow">↗</span>
+                </button>
+                <button class="cat-tab" data-cat="bread" type="button">
+                    <span class="tab-num">05</span>
+                    <span class="tab-name" data-i18n="cat5">Bánh mì</span>
+                    <span class="tab-arrow">↗</span>
+                </button>
+                <button class="cat-tab" data-cat="drink" type="button">
+                    <span class="tab-num">06</span>
+                    <span class="tab-name" data-i18n="cat6">Đồ uống</span>
+                    <span class="tab-arrow">↗</span>
+                </button>
+            </div>
+
+            <div class="showcase-stage">
+                <div class="stage-image-wrap">
+                    <img id="stage-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&auto=format&fit=crop" alt="Category Preview">
+                    <span class="stage-index" id="stage-index">01 / 06</span>
+                    <div class="stage-controls" aria-label="Điều khiển ảnh danh mục">
+                        <button class="stage-arrow" id="stage-prev" type="button" aria-label="Ảnh trước">‹</button>
+                        <button class="stage-arrow" id="stage-next" type="button" aria-label="Ảnh tiếp theo">›</button>
+                    </div>
+                </div>
+
+                <div class="stage-info">
+                    <p class="stage-subtitle" id="stage-subtitle">PÂTISSERIE SIGNATURE</p>
+                    <h3 id="stage-title">Bánh kem Pháp</h3>
+                    <p id="stage-desc">
+                        Lớp kem mịn màng từ vanilla Madagascar, kết hợp cùng trái cây tươi theo mùa và đế bánh bông lan mềm ẩm.
+                    </p>
+
+                    <div class="stage-meta">
+                        <span id="stage-price">Từ 120.000đ</span>
+                        <span id="stage-tag">Best Seller</span>
+                    </div>
+
+                    <a id="stage-link" href="pages/products.html?category=cake" class="btn-dark">
+                        <span data-i18n="viewCategory">Xem danh mục này</span> →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <section class="signatures-section" id="signatures">
+        <div class="noel-layout">
+            <div class="noel-copy">
+                <p class="noel-kicker" data-i18n="noelKicker">BỘ SƯU TẬP GIÁNG SINH 2026</p>
+                <h2 data-i18n="noelTitle">NOEL COLLECTION 2026</h2>
+                <p class="noel-place" data-i18n="noelPlace">✦ SAIGON FESTIVE SEASON ✦</p>
+
+                <div class="noel-categories">
+                    <a href="pages/noel2026.html#log" data-i18n="noelCake">BÁNH KHÚC CÂY<br>&amp; PANETTONE</a>
+                    <a href="pages/noel2026.html#gift" data-i18n="noelGift">HỘP QUÀ<br>BẤT NGỜ</a>
+                    <a href="pages/noel2026.html#tea" data-i18n="noelTea">TEA BREAK<br>HỘP TIỆC</a>
+                    <a href="pages/noel2026.html#cookies" data-i18n="noelCookie">SIGNATURE<br>BOX CAKE</a>
+                </div>
+
+                <p class="noel-desc" data-i18n="noelDesc">
+                    Đón mùa lễ hội cùng những món bánh được chăm chút trong từng lớp bơ, trái cây tươi và sắc đỏ sang trọng của Giáng Sinh.
+                </p>
+            </div>
+
+            <div class="noel-media">
+                <img src="images/noel-2026.png" alt="Bánh kem cuộn trang trí chủ đề Giáng Sinh">
+                <div class="noel-media-shade"></div>
+                <div class="noel-ornament" aria-hidden="true">
+                    <span>✦</span>
+                    <strong>NOEL</strong>
+                    <small>2026</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="story-section" id="story">
+        <div class="story-grid">
+
+            <div class="story-collage">
+                <div class="collage-main">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&auto=format&fit=crop" alt="Boulangerie">
+                </div>
+                <div class="collage-sub">
+                    <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=600&auto=format&fit=crop" alt="Pâtisserie">
+                </div>
+                <div class="collage-tag">
+                    <strong>EST. 2026</strong>
+                    <span>PARIS • SAIGON</span>
+                </div>
+            </div>
+
+            <div class="story-content">
+                <p class="eyebrow" data-i18n="storyEyebrow">NOTRE HISTOIRE</p>
+                <h2 class="section-title" data-i18n="aboutTitle">Nghệ thuật của sự ngọt ngào</h2>
+                <p class="story-quote" data-i18n="storyQuote">
+                    “Một chiếc bánh hoàn hảo phải chạm đến trái tim trước khi chạm đến vị giác.”
+                </p>
+                <p class="story-desc" data-i18n="aboutDesc">
+                    VANILLE là nơi những hương vị tinh tế của nước Pháp gặp gỡ sự sáng tạo và tình yêu dành cho nghệ thuật làm bánh. Mỗi chiếc bánh đều được chăm chút trong từng chi tiết.
+                </p>
+
+                <div class="story-highlights">
+                    <div>
+                        <span>01</span>
+                        <strong data-i18n="hl1">Nguyên liệu nhập khẩu</strong>
+                    </div>
+                    <div>
+                        <span>02</span>
+                        <strong data-i18n="hl2">Thợ làm bánh thủ công</strong>
+                    </div>
+                    <div>
+                        <span>03</span>
+                        <strong data-i18n="hl3">Không chất bảo quản</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="quote-banner">
+        <p data-i18n="bannerText">
+            MỘT CHÚT NGỌT NGÀO TRONG TỪNG KHOẢNH KHẮC ✦ VANILLE TIỆM BÁNH NGHỆ THUẬT ✦
+        </p>
+    </section>
+
+    <section class="review-section" id="reviews" aria-labelledby="review-title">
+        <div class="review-container">
+            <div class="review-intro">
+                <p class="review-eyebrow" data-i18n="reviewEyebrow">CHIA SẺ CẢM NHẬN</p>
+                <h2 id="review-title" data-i18n="reviewTitle">Bạn thấy trải nghiệm tại VANILLE thế nào?</h2>
+                <p data-i18n="reviewIntro">Đánh giá đã gửi sẽ xuất hiện công khai dưới bình luận trên.</p>
+                <div class="public-reviews-list" id="public-reviews-list" role="list"
+                    aria-label="Đánh giá của khách hàng" aria-live="polite"></div>
+            </div>
+
+            <form class="review-form" id="review-form">
+                <fieldset class="review-rating">
+                    <legend id="review-rating-label" data-i18n="reviewRatingLabel">Chọn số sao</legend>
+                    <div class="review-stars">
+                        <label class="review-star">
+                            <input type="radio" name="rating" value="1" required>
+                            <span class="review-star-symbol" aria-hidden="true">★</span>
+                            <span class="review-visually-hidden" data-i18n="reviewStar1">1 sao</span>
+                        </label>
+                        <label class="review-star">
+                            <input type="radio" name="rating" value="2">
+                            <span class="review-star-symbol" aria-hidden="true">★</span>
+                            <span class="review-visually-hidden" data-i18n="reviewStar2">2 sao</span>
+                        </label>
+                        <label class="review-star">
+                            <input type="radio" name="rating" value="3">
+                            <span class="review-star-symbol" aria-hidden="true">★</span>
+                            <span class="review-visually-hidden" data-i18n="reviewStar3">3 sao</span>
+                        </label>
+                        <label class="review-star">
+                            <input type="radio" name="rating" value="4">
+                            <span class="review-star-symbol" aria-hidden="true">★</span>
+                            <span class="review-visually-hidden" data-i18n="reviewStar4">4 sao</span>
+                        </label>
+                        <label class="review-star">
+                            <input type="radio" name="rating" value="5">
+                            <span class="review-star-symbol" aria-hidden="true">★</span>
+                            <span class="review-visually-hidden" data-i18n="reviewStar5">5 sao</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <label class="review-field" for="review-name">
+                    <span data-i18n="reviewNameLabel">Tên của bạn (không bắt buộc)</span>
+                    <input id="review-name" name="reviewerName" type="text" maxlength="60" autocomplete="name"
+                        data-i18n-placeholder="reviewNamePlaceholder" placeholder="Ví dụ: Minh Anh">
+                </label>
+
+                <label class="review-field" for="review-message">
+                    <span data-i18n="reviewMessageLabel">Chia sẻ cảm nhận (không bắt buộc)</span>
+                    <textarea id="review-message" name="reviewMessage" rows="4" maxlength="1200"
+                        data-i18n-placeholder="reviewMessagePlaceholder"
+                        placeholder="Bạn thích điều gì hoặc muốn VANILLE cải thiện điều gì?"></textarea>
+                </label>
+
+                <button class="review-submit" type="submit" data-i18n="reviewSubmit">Gửi đánh giá →</button>
+                <p class="review-public-note" data-i18n="reviewPublicNotice">
+                    Tên, số sao và nhận xét của bạn sẽ hiển thị công khai. Không nhập thông tin riêng tư.
+                </p>
+                <p class="review-status" id="review-status" aria-live="polite" hidden></p>
+            </form>
+        </div>
+    </section>
+
+
+    <section class="store-info-bar" id="store-info" aria-label="Thông tin cửa hàng">
+        <div class="store-info-container">
+
+            <a href="pages/store.html" class="store-info-item">
+                <div class="store-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                </div>
+                <div class="store-info-text">
+                    <span class="store-info-label" data-i18n="storeAddressLabel">Địa chỉ cửa hàng • Xem bản đồ ↗</span>
+                    <strong data-i18n="storeAddressValue">123 Đồng Khởi, Quận 1, TP.HCM</strong>
+                </div>
+            </a>
+
+            <div class="store-info-item">
+                <div class="store-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </div>
+                <div class="store-info-text">
+                    <span class="store-info-label" data-i18n="openingTitle">Giờ mở cửa</span>
+                    <strong>08:00 — 22:00 (<span data-i18n="openingDays">Thứ 2 — Chủ nhật</span>)</strong>
+                </div>
+            </div>
+
+            <a href="tel:0937361092" class="store-info-item">
+                <div class="store-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+                    </svg>
+                </div>
+                <div class="store-info-text">
+                    <span class="store-info-label" data-i18n="storeHotlineLabel">Hotline đặt bánh</span>
+                    <strong>0937 361 092</strong>
+                </div>
+            </a>
+
+            <div class="store-info-item">
+                <div class="store-info-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <rect x="1" y="3" width="15" height="13" rx="2"/>
+                        <path d="M16 8h4l3 3v5h-7V8z"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                </div>
+                <div class="store-info-text">
+                    <span class="store-info-label" data-i18n="storeServiceLabel">Giao hàng &amp; Đặt tiệc</span>
+                    <strong data-i18n="storeServiceValue">Giao nhanh 2h nội thành</strong>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <footer class="site-footer vanille-footer" id="contact">
+        <div class="vanille-footer-grid">
+            <section class="vanille-footer-contact">
+                <h2>VANILLE</h2>
+                <p class="vanille-footer-sub" data-footer-key="brandLine">PARIS • SÀI GÒN</p>
+                <h3 data-footer-key="contactHeading">Thông tin liên hệ</h3>
+                <p><strong data-footer-key="addressLabel">Địa chỉ</strong><br>
+                    <span data-footer-key="addressValue">123 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+                </p>
+                <a href="tel:0937361092" data-footer-key="phoneYen">Ngọc Yến: 0937 361 092</a>
+                <a href="tel:0365899814" data-footer-key="phoneNghi">Xuân Nghi: 0365 899 814</a>
+            </section>
+
+            <nav class="vanille-footer-links" aria-label="Thông tin website">
+                <h3 data-footer-key="linksHeading">Thông tin</h3>
+                <a href="index.html" data-footer-key="home">Trang chủ</a>
+                <a href="pages/products.html" data-footer-key="products">Sản phẩm</a>
+                <a href="pages/store.html" data-footer-key="store">Thông tin cửa hàng</a>
+                <a href="pages/Lienhe.html" data-footer-key="contact">Liên hệ</a>
+            </nav>
+
+            <section class="vanille-footer-note">
+                <h3 data-footer-key="noteHeading">Thông tin website</h3>
+                <p data-footer-key="referenceNote">Website tham khảo Friendshipcakes, không phải website chính thức của VANILLE.</p>
+                <img class="vanille-footer-mascot" src="images/footer-cat-mascot.png" alt="Mèo cổ vũ VANILLE">
+                <p class="vanille-footer-caption" data-footer-key="mascotCaption">Cảm ơn bạn đã ghé thăm!</p>
+            </section>
+        </div>
+        <div class="vanille-footer-bottom">
+            <p data-footer-key="copyright">© 2026 Trần Thị Ngọc Yến &amp; Trần Xuân Nghi</p>
+            <p data-footer-key="disclaimer">Website chỉ mang tính tham khảo, không nhằm mục đích kinh doanh hay thu lợi nhuận. Nội dung và hình ảnh chỉ mang tính minh họa.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="floating-contact" aria-label="Liên hệ nhanh">
+        <a href="tel:0937361092" class="fc-btn fc-phone" aria-label="Gọi hotline 0937 361 092" title="Gọi ngay: 0937 361 092">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+            </svg>
+        </a>
+
+        <a href="https://zalo.me/0937361092" target="_blank" rel="noopener noreferrer" class="fc-btn fc-zalo" aria-label="Chat qua Zalo" title="Chat Zalo">
+            <span class="zalo-badge" aria-hidden="true">
+                <span class="zalo-box">Z</span><span class="zalo-rest">alo</span>
+            </span>
+        </a>
+
+        <a href="https://m.me/vanille.patisserie" target="_blank" rel="noopener noreferrer" class="fc-btn fc-messenger" aria-label="Chat qua Messenger" title="Chat Messenger">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.5 3.72 7.2V22l3.4-1.87c.9.25 1.87.38 2.88.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.06 12.44-2.55-2.72-4.98 2.72 5.48-5.81 2.61 2.72 4.92-2.72-5.48 5.81z"/>
+            </svg>
+        </a>
+
+        <button type="button" class="fc-btn fc-top" id="back-to-top" aria-label="Lên đầu trang" title="Lên đầu trang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 15l6-6 6 6"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        (function () {
+            const backToTopButton = document.getElementById('back-to-top');
+            if (backToTopButton) {
+                backToTopButton.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        })();
+    </script>
+
+</body>
+</html>

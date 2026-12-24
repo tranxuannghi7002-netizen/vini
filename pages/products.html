@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | VANILLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Italiana&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/products.css">
+    <link rel="stylesheet" href="../CSS/footer.css">
+    <link rel="stylesheet" href="../CSS/scroll-reveal.css">
+    <link rel="stylesheet" href="../CSS/music-player.css">
+
+    <script src="../js/products.js" defer></script>
+    <script src="../js/scroll-reveal.js" defer></script>
+    <script src="../js/music-player.js" defer></script>
+    <script src="../js/footer.js" defer></script>
+</head>
+
+<body>
+
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span>✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span>✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span>✦ NƯỚNG MỚI MỖI SÁNG</span>
+            <span>✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+            <span>✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span>✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span>✦ NƯỚNG MỚI MỖI SÁNG</span>
+            <span>✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+        </div>
+    </div>
+
+    <header class="product-header">
+        <a href="../index.html" class="logo">
+            VANILLE
+            <span>PARIS • SÀI GÒN</span>
+        </a>
+
+        <nav>
+            <a href="../index.html" data-i18n="home">Trang chủ</a>
+            <a href="products.html" data-i18n="products">Sản phẩm</a>
+            <a href="../index.html#signatures" data-i18n="noelNav">Noel 2026</a>
+            <a href="../index.html#story" data-i18n="about">Giới thiệu</a>
+            <a href="store.html" data-i18n="storeInfo">Thông tin cửa hàng</a>
+            <a href="Lienhe.html" data-i18n="contact">Liên hệ</a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="lang-pill">
+                <button class="lang-btn active" data-lang="vi" type="button">VI</button>
+                <button class="lang-btn" data-lang="en" type="button">EN</button>
+            </div>
+
+            <a href="cart.html" class="cart-link">
+                ♡ <span data-i18n="cart">Giỏ hàng</span> (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+
+    <section class="product-intro">
+        <p data-i18n="subtitle">THE ART OF FRENCH PÂTISSERIE</p>
+        <h1 data-i18n="title">Bộ sưu tập bánh ngọt</h1>
+        <p data-i18n="description">Khám phá thế giới bánh ngọt tinh tế của VANILLE.</p>
+    </section>
+
+
+    <section class="product-tools">
+        <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Tìm kiếm sản phẩm..."
+            >
+        </div>
+
+        <select id="sort-products">
+            <option value="default">Sắp xếp mặc định</option>
+            <option value="low">Giá thấp đến cao</option>
+            <option value="high">Giá cao đến thấp</option>
+        </select>
+    </section>
+
+
+    <section class="category-list">
+        <button class="filter-btn active" data-category="all" type="button">Tất cả</button>
+        <button class="filter-btn" data-category="cake" type="button">Bánh kem</button>
+        <button class="filter-btn" data-category="pastry" type="button">Bánh ngọt</button>
+        <button class="filter-btn" data-category="macaron" type="button">Macaron</button>
+        <button class="filter-btn" data-category="bread" type="button">Bánh mì</button>
+        <button class="filter-btn" data-category="cookie" type="button">Bánh quy</button>
+        <button class="filter-btn" data-category="drink" type="button">Đồ uống</button>
+    </section>
+
+
+    <main class="product-container">
+        <div class="product-grid" id="product-list"></div>
+
+        <p id="no-product" hidden>
+            Không tìm thấy sản phẩm.
+        </p>
+    </main>
+
+
+    <footer class="product-footer vanille-footer">
+        <div class="vanille-footer-grid">
+            <section class="vanille-footer-contact">
+                <h2>VANILLE</h2>
+                <p class="vanille-footer-sub" data-footer-key="brandLine">PARIS • SÀI GÒN</p>
+                <h3 data-footer-key="contactHeading">Thông tin liên hệ</h3>
+                <p><strong data-footer-key="addressLabel">Địa chỉ</strong><br>
+                    <span data-footer-key="addressValue">123 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+                </p>
+                <a href="tel:0937361092" data-footer-key="phoneYen">Ngọc Yến: 0937 361 092</a>
+                <a href="tel:0365899814" data-footer-key="phoneNghi">Xuân Nghi: 0365 899 814</a>
+            </section>
+            <nav class="vanille-footer-links" aria-label="Thông tin website">
+                <h3 data-footer-key="linksHeading">Thông tin</h3>
+                <a href="../index.html" data-footer-key="home">Trang chủ</a>
+                <a href="products.html" data-footer-key="products">Sản phẩm</a>
+                <a href="store.html" data-footer-key="store">Thông tin cửa hàng</a>
+                <a href="Lienhe.html" data-footer-key="contact">Liên hệ</a>
+            </nav>
+            <section class="vanille-footer-note">
+                <h3 data-footer-key="noteHeading">Thông tin website</h3>
+                <p data-footer-key="referenceNote">Website tham khảo Friendshipcakes, không phải website chính thức của VANILLE.</p>
+                <img class="vanille-footer-mascot" src="../images/footer-cat-mascot.png" alt="Mèo cổ vũ VANILLE">
+                <p class="vanille-footer-caption" data-footer-key="mascotCaption">Cảm ơn bạn đã ghé thăm!</p>
+            </section>
+        </div>
+        <div class="vanille-footer-bottom">
+            <p data-footer-key="copyright">© 2026 Trần Thị Ngọc Yến &amp; Trần Xuân Nghi</p>
+            <p data-footer-key="disclaimer">Website chỉ mang tính tham khảo, không nhằm mục đích kinh doanh hay thu lợi nhuận. Nội dung và hình ảnh chỉ mang tính minh họa.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

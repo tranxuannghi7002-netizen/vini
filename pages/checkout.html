@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | VANILLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Italiana&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/checkout.css">
+    <link rel="stylesheet" href="../CSS/footer.css">
+    <link rel="stylesheet" href="../CSS/scroll-reveal.css">
+    <link rel="stylesheet" href="../CSS/music-player.css">
+    <script src="../js/checkout.js" defer></script>
+    <script src="../js/scroll-reveal.js" defer></script>
+    <script src="../js/music-player.js" defer></script>
+    <script src="../js/footer.js" defer></script>
+</head>
+
+<body>
+
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <span>✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span>✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span>✦ THANH TOÁN AN TOÀN &amp; BẢO MẬT</span>
+            <span>✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+            <span>✦ TIỆM BÁNH THỦ CÔNG</span>
+            <span>✦ BƠ AOP PHÁP &amp; VANILLA MADAGASCAR</span>
+            <span>✦ THANH TOÁN AN TOÀN &amp; BẢO MẬT</span>
+            <span>✦ GIAO HÀNG TOÀN THÀNH PHỐ</span>
+        </div>
+    </div>
+
+    <header class="checkout-header">
+        <a href="../index.html" class="checkout-logo">
+            VANILLE
+            <span>PARIS • SÀI GÒN</span>
+        </a>
+
+        <nav>
+            <a href="../index.html" data-i18n="home">Trang chủ</a>
+            <a href="products.html" data-i18n="products">Sản phẩm</a>
+            <a href="../index.html#signatures" data-i18n="noelNav">Noel 2026</a>
+            <a href="../index.html#story" data-i18n="about">Giới thiệu</a>
+            <a href="store.html" data-i18n="storeInfo">Thông tin cửa hàng</a>
+            <a href="Lienhe.html" data-i18n="contact">Liên hệ</a>
+        </nav>
+
+        <div class="checkout-actions">
+            <div class="lang-pill">
+                <button class="lang-btn active" data-lang="vi" type="button">VI</button>
+                <button class="lang-btn" data-lang="en" type="button">EN</button>
+            </div>
+            <a href="products.html" class="header-link" data-i18n="continue">← Tiếp tục mua hàng</a>
+            <a href="cart.html" class="cart-pill">
+                ♡ <span data-i18n="cart">Giỏ hàng</span> (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+
+    <section class="checkout-intro">
+        <p class="eyebrow" data-i18n="checkoutSubtitle">VANILLE — FRENCH PÂTISSERIE</p>
+        <h1 data-i18n="checkoutTitle">CHECKOUT</h1>
+        <span class="intro-sub" data-i18n="checkoutDescription">Hoàn tất đơn hàng của bạn</span>
+    </section>
+
+
+    <main class="checkout-container">
+
+        <form id="checkout-form">
+
+            <div class="checkout-grid">
+
+                <div class="checkout-col-left">
+
+                    <section class="checkout-section">
+                        <div class="section-head">
+                            <span class="sec-num">01</span>
+                            <h2 data-i18n="deliveryTitle">THÔNG TIN GIAO HÀNG</h2>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="customer-name" data-i18n="nameLabel">Họ và tên</label>
+                                <input
+                                    type="text"
+                                    id="customer-name"
+                                    name="customerName"
+                                    placeholder="Nhập họ và tên"
+                                    data-i18n-placeholder="namePlaceholder"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer-phone" data-i18n="phoneLabel">Số điện thoại</label>
+                                <input
+                                    type="tel"
+                                    id="customer-phone"
+                                    name="customerPhone"
+                                    placeholder="Nhập số điện thoại"
+                                    data-i18n-placeholder="phonePlaceholder"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-email" data-i18n="emailLabel">Email</label>
+                            <input
+                                type="email"
+                                id="customer-email"
+                                name="customerEmail"
+                                placeholder="Nhập email"
+                                data-i18n-placeholder="emailPlaceholder"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-address" data-i18n="addressLabel">Địa chỉ nhận hàng</label>
+                            <input
+                                type="text"
+                                id="customer-address"
+                                name="customerAddress"
+                                placeholder="Số nhà, đường, phường/xã..."
+                                data-i18n-placeholder="addressPlaceholder"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-note" data-i18n="noteLabel">Ghi chú đơn hàng</label>
+                            <textarea
+                                id="customer-note"
+                                name="customerNote"
+                                placeholder="Ghi chú cho tiệm bánh..."
+                                data-i18n-placeholder="notePlaceholder"
+                                rows="3"
+                            ></textarea>
+                        </div>
+                    </section>
+
+
+                    <section class="checkout-section">
+                        <div class="section-head">
+                            <span class="sec-num">02</span>
+                            <h2 data-i18n="paymentTitle">PHƯƠNG THỨC THANH TOÁN</h2>
+                        </div>
+
+                        <div class="payment-grid">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" required>
+                                <span class="payment-box">
+                                    <strong data-i18n="paymentCod">Thanh toán khi nhận hàng (COD)</strong>
+                                    <small>Thanh toán trực tiếp khi nhận bánh</small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bank" required>
+                                <span class="payment-box">
+                                    <strong data-i18n="paymentBank">Chuyển khoản ngân hàng</strong>
+                                    <small>Quét mã QR tiện lợi &amp; nhanh chóng</small>
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="bank-qr-panel" id="bank-qr-panel" hidden style="display: none;">
+                            <div class="bank-qr-code">
+                                <img id="bank-qr-image" src="" alt="Mã QR thanh toán">
+                            </div>
+                            <div class="bank-qr-info">
+                                <strong>Quét mã để thanh toán</strong>
+                                <span>Số liên hệ: 0937361092</span>
+                                <span>Nội dung: VANILLE</span>
+                                <span class="bank-qr-amount" id="bank-qr-amount">Số tiền: 0đ</span>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+
+                <div class="checkout-col-right">
+                    <section class="checkout-section order-summary-card">
+                        <div class="section-head">
+                            <span class="sec-num">03</span>
+                            <h2 data-i18n="orderTitle">ĐƠN HÀNG CỦA BẠN</h2>
+                        </div>
+
+                        <div id="checkout-products">
+                        </div>
+
+                        <div class="voucher-section">
+                            <div class="voucher-input-group">
+                                <input
+                                    type="text"
+                                    id="voucher-code"
+                                    placeholder="Nhập mã giảm giá..."
+                                    data-i18n-placeholder="voucherPlaceholder"
+                                >
+                                <button type="button" id="apply-voucher" data-i18n="applyVoucher">Áp dụng</button>
+                            </div>
+                            <p class="voucher-status" id="voucher-status" role="status" aria-live="polite"></p>
+                            <button type="button" id="open-game-btn" class="play-game-btn">
+                                <span data-i18n="playVoucherGame">🎁 Chơi game nhận Voucher giảm giá!</span>
+                            </button>
+                        </div>
+
+                        <div class="summary-row">
+                            <span data-i18n="subtotalLabel">Tạm tính</span>
+                            <strong id="subtotal">0đ</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span data-i18n="discountLabel">Voucher</span>
+                            <strong id="discount">0đ</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span data-i18n="shippingLabel">Phí vận chuyển</span>
+                            <strong id="shipping">0đ</strong>
+                        </div>
+
+                        <div class="summary-total">
+                            <span data-i18n="totalLabel">TỔNG THANH TOÁN</span>
+                            <strong id="total">0đ</strong>
+                        </div>
+
+                        <button type="submit" class="confirm-order" data-i18n="confirmOrder">
+                            XÁC NHẬN ĐẶT HÀNG →
+                        </button>
+                        <p class="checkout-status" id="checkout-status" role="status"></p>
+                    </section>
+                </div>
+
+            </div>
+
+        </form>
+
+        <p class="checkout-note">
+            VANILLE — A LITTLE SWEETNESS IN EVERY MOMENT.
+        </p>
+
+    </main>
+
+
+    <footer class="checkout-footer vanille-footer">
+        <div class="vanille-footer-grid">
+            <section class="vanille-footer-contact">
+                <h2>VANILLE</h2>
+                <p class="vanille-footer-sub" data-footer-key="brandLine">PARIS • SÀI GÒN</p>
+                <h3 data-footer-key="contactHeading">Thông tin liên hệ</h3>
+                <p><strong data-footer-key="addressLabel">Địa chỉ</strong><br>
+                    <span data-footer-key="addressValue">123 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh</span>
+                </p>
+                <a href="tel:0937361092" data-footer-key="phoneYen">Ngọc Yến: 0937 361 092</a>
+                <a href="tel:0365899814" data-footer-key="phoneNghi">Xuân Nghi: 0365 899 814</a>
+            </section>
+            <nav class="vanille-footer-links" aria-label="Thông tin website">
+                <h3 data-footer-key="linksHeading">Thông tin</h3>
+                <a href="../index.html" data-footer-key="home">Trang chủ</a>
+                <a href="products.html" data-footer-key="products">Sản phẩm</a>
+                <a href="store.html" data-footer-key="store">Thông tin cửa hàng</a>
+                <a href="Lienhe.html" data-footer-key="contact">Liên hệ</a>
+            </nav>
+            <section class="vanille-footer-note">
+                <h3 data-footer-key="noteHeading">Thông tin website</h3>
+                <p data-footer-key="referenceNote">Website tham khảo Friendshipcakes, không phải website chính thức của VANILLE.</p>
+                <img class="vanille-footer-mascot" src="../images/footer-cat-mascot.png" alt="Mèo cổ vũ VANILLE">
+                <p class="vanille-footer-caption" data-footer-key="mascotCaption">Cảm ơn bạn đã ghé thăm!</p>
+            </section>
+        </div>
+        <div class="vanille-footer-bottom">
+            <p data-footer-key="copyright">© 2026 Trần Thị Ngọc Yến &amp; Trần Xuân Nghi</p>
+            <p data-footer-key="disclaimer">Website chỉ mang tính tham khảo, không nhằm mục đích kinh doanh hay thu lợi nhuận. Nội dung và hình ảnh chỉ mang tính minh họa.</p>
+        </div>
+    </footer>
+
+
+    <div id="game-modal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-label="VANILLE Sweet Wonderland">
+
+            <button type="button" class="close-modal" id="close-game">&times;</button>
+
+            <div class="game-bunny" aria-label="Thỏ trắng VANILLE">
+                🐰
+                <span class="bunny-sparkle">✦</span>
+            </div>
+
+            <div class="game-decoration">🌸 ✨ 🍓</div>
+
+            <p class="game-brand">VANILLE — SWEET SURPRISE</p>
+
+            <h2 class="modal-title">LẬT THẺ NHẬN QUÀ!</h2>
+
+            <p class="modal-subtitle">Tìm những cặp hình giống nhau để nhận Voucher nhé!</p>
+
+            <div class="game-stats">
+                <div class="game-stat">
+                    <span>⭐ Điểm</span>
+                    <strong id="game-score">0</strong>
+                </div>
+                <div class="game-stat">
+                    <span>🎯 Số lượt</span>
+                    <strong id="game-moves">0</strong>
+                </div>
+                <div class="game-stat">
+                    <span>🍰 Đã tìm</span>
+                    <strong id="game-pairs">0/8</strong>
+                </div>
+            </div>
+
+            <div id="memory-grid" class="memory-grid"></div>
+
+            <p id="game-message" class="game-message">
+                Chọn hai thẻ để tìm cặp hình giống nhau!
+            </p>
+
+            <div id="game-result" class="game-result hidden">
+                <div class="win-decoration">🎉 🧸 🎁</div>
+                <h3>CHÚC MỪNG BẠN!</h3>
+                <p>Bạn đã tìm được tất cả các cặp hình!</p>
+                <p>Voucher dành riêng cho bạn:</p>
+                <div class="won-code-box">
+                    <strong id="won-code"></strong>
+                </div>
+                <button type="button" id="use-voucher-btn" class="use-voucher-btn">
+                    🎁 SỬ DỤNG VOUCHER
+                </button>
+            </div>
+
+            <p class="game-footer">A LITTLE SWEETNESS IN EVERY MOMENT ♡</p>
+        </div>
+    </div>
+
+
+    <div id="thankyou-modal" class="thankyou-modal" aria-hidden="true">
+        <div class="thankyou-content" role="dialog" aria-modal="true" aria-label="Cảm ơn đã đặt hàng">
+
+            <button type="button" class="thankyou-close" id="close-thankyou" aria-label="Đóng">&times;</button>
+
+            <div class="thankyou-decoration">✧ ♡ ✧</div>
+            <p class="thankyou-brand">VANILLE — FRENCH PÂTISSERIE</p>
+            <div class="thankyou-icon">🎂</div>
+
+            <h2>Merci beaucoup!</h2>
+            <h3>CẢM ƠN BẠN ĐÃ ĐẶT HÀNG</h3>
+
+            <div class="thankyou-line"></div>
+
+            <p class="thankyou-message">
+                Đơn hàng của bạn đã được ghi nhận thành công.
+                VANILLE sẽ sớm liên hệ để xác nhận đơn nhé!
+            </p>
+
+            <div class="thankyou-order">
+                <span>MÃ ĐƠN HÀNG</span>
+                <strong id="thankyou-order-id">---</strong>
+            </div>
+
+            <p class="thankyou-note">♡ A LITTLE SWEETNESS IN EVERY MOMENT ♡</p>
+
+            <div class="thankyou-actions">
+                <a href="products.html" class="thankyou-button">TIẾP TỤC MUA SẮM →</a>
+                <button type="button" class="thankyou-stay-btn" id="thankyou-stay-btn">Ở lại trang</button>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
