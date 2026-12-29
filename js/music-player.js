@@ -6,11 +6,11 @@
     const coverRoot = new URL("../images/music/", document.currentScript.src);
     const musicRoot = new URL("../music/", document.currentScript.src);
     const tracks = [
-        { id: "all-i-want", title: "All I Want for Christmas Is You", src: "1.mp3" },
-        { id: "last-christmas", title: "Last Christmas", src: "2.mp3" },
-        { id: "jingle-bell-rock", title: "Jingle Bell Rock", src: "3.mp3" },
-        { id: "feliz-navidad", title: "Feliz Navidad", src: "4.mp3" },
-        { id: "let-it-snow", title: "Let It Snow! Let It Snow! Let It Snow!", src: "5.mp3" }
+    { id: "all-i-want", title: "Jingle Bell", src: "1.mp3" },
+        { id: "last-christmas", title: "We Wish You a Merry Christmas", src: "2.mp3" },
+        { id: "jingle-bell-rock", title: "Silent Night, Holy Night", src: "3.mp3" },
+        { id: "feliz-navidad", title: "Joy To The World", src: "4.mp3" },
+        { id: "let-it-snow", title: "Deck The Halls", src: "5.mp3" }
     ];
     const translations = {
         en: {
